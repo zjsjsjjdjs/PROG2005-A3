@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Inventory List</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="showHelp()" color="primary">
+        <ion-icon name="help-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      placeholder="Search by exact item name..."
+      [debounce]="300"
+      (ionSearch)="onSearch($event)"
+      showClearButton="focus"
+    ></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refreshPage($event)">
+    <ion-refresher-content
+      pullingIcon="arrow-dropdown"
+      pullingText="Pull to refresh"
+      refreshingSpinner="crescent"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <ion-list *ngIf="filteredItems.length > 0">
+    <ion-item-sliding *ngFor="let item of filteredItems">
+      <ion-item>
+        <ion-label>
+          <h2>
+            <strong>{{ item.item_name }}</strong>
+            <ion-icon *ngIf="isFeatured(item.featured_item)" name="star" color="warning" style="margin-left: 8px;"></ion-icon>
+          </h2>
+          <p><strong>Category:</strong> {{ item.category }}</p>
+          <p><strong>Supplier:</strong> {{ item.supplier_name }}</p>
+          <p><strong>Price:</strong> ${{ item.price | number:'1.2-2' }}</p>
+          <p>
+            <strong>Quantity:</strong> {{ item.quantity }} |
+            <strong>Status:</strong>
+            <ion-badge [color]="getStockStatusColor(item.stock_status)">{{ item.stock_status }}</ion-badge>
+          </p>
+          <p *ngIf="item.special_note"><strong>Note:</strong> {{ item.special_note }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-item-sliding>
+  </ion-list>
+
+  <div *ngIf="filteredItems.length === 0 && !isLoading" class="empty-state">
+    <ion-icon name="cube-outline" style="font-size: 64px; color: #999;"></ion-icon>
+    <p>No items found</p>
+    <p *ngIf="searchQuery" style="font-size: 14px; color: #666;">Try searching with exact item name</p>
+  </div>
+</ion-content>

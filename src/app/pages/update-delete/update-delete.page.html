@@ -1,0 +1,130 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Update & Delete</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="showHelp()" color="primary">
+        <ion-icon name="help-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Search Item</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+        <ion-item>
+          <ion-label position="floating">Item Name</ion-label>
+          <ion-input formControlName="search_name" placeholder="Enter item name to search"></ion-input>
+        </ion-item>
+        <ion-button expand="block" type="submit" [disabled]="searchForm.invalid || isSearching" color="primary">
+          <ion-icon slot="start" name="search"></ion-icon>
+          Search
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="isUpdateMode && selectedItem">
+    <ion-card-header>
+      <ion-card-title>Update Item Details</ion-card-title>
+      <ion-card-subtitle>Item ID: {{ selectedItem.item_id }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <form [formGroup]="updateForm">
+        <ion-item>
+          <ion-label position="floating">Item Name</ion-label>
+          <ion-input formControlName="item_name"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Category *</ion-label>
+          <ion-select formControlName="category">
+            <ion-select-option *ngFor="let cat of categories" [value]="cat">{{ cat }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Quantity *</ion-label>
+          <ion-input type="number" formControlName="quantity"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Price *</ion-label>
+          <ion-input type="number" formControlName="price"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Supplier Name *</ion-label>
+          <ion-input formControlName="supplier_name"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Stock Status *</ion-label>
+          <ion-select formControlName="stock_status">
+            <ion-select-option *ngFor="let status of stockStatuses" [value]="status">{{ status }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-label>Featured Item</ion-label>
+          <ion-checkbox formControlName="featured_item" slot="end"></ion-checkbox>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Special Note</ion-label>
+          <ion-textarea formControlName="special_note" rows="3"></ion-textarea>
+        </ion-item>
+
+        <ion-grid>
+          <ion-row>
+            <ion-col size="6">
+              <ion-button expand="block" type="button" (click)="onUpdate()" color="primary">
+                <ion-icon slot="start" name="create"></ion-icon>
+                Update
+              </ion-button>
+            </ion-col>
+            <ion-col size="6">
+              <ion-button expand="block" type="button" (click)="onDelete()" color="danger">
+                <ion-icon slot="start" name="trash"></ion-icon>
+                Delete
+              </ion-button>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <ion-button expand="block" type="button" (click)="clearForm()" fill="outline" color="medium">
+                <ion-icon slot="start" name="refresh"></ion-icon>
+                New Search
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <div *ngIf="searchResults.length > 0 && !isUpdateMode" class="search-results">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Search Results</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item *ngFor="let item of searchResults">
+            <ion-label>
+              <h2><strong>{{ item.item_name }}</strong></h2>
+              <p><strong>Category:</strong> {{ item.category }}</p>
+              <p><strong>Price:</strong> ${{ item.price | number:'1.2-2' }}</p>
+              <p><strong>Quantity:</strong> {{ item.quantity }}</p>
+              <p><strong>Status:</strong> <ion-badge [color]="getStockStatusColor(item.stock_status)">{{ item.stock_status }}</ion-badge></p>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
