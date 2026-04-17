@@ -1,0 +1,106 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Privacy & Security</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="showHelp()" color="primary">
+        <ion-icon name="help-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="intro-section">
+    <h2>Security Measures</h2>
+    <p>This application implements multiple security measures to protect your data and privacy. Below are the key security practices implemented in this inventory management system.</p>
+  </div>
+
+  <ion-card class="security-card" (click)="showSecurityMeasureDetails('https')">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="lock-closed"></ion-icon>
+        HTTPS Encryption
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>All data transmitted between the app and server is encrypted using HTTPS (TLS 1.2+).</strong></p>
+      <p>This prevents eavesdropping, man-in-the-middle attacks, and ensures data integrity during transmission.</p>
+      <ion-button fill="clear" size="small" color="primary">Learn more</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="security-card" (click)="showSecurityMeasureDetails('validation')">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="checkmark-circle"></ion-icon>
+        Input Validation
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>All user inputs are validated both client-side and server-side.</strong></p>
+      <p>Type checking, length limits, and format validation prevent invalid data and protect against injection attacks.</p>
+      <ion-button fill="clear" size="small" color="primary">Learn more</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="security-card" (click)="showSecurityMeasureDetails('localstorage')">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="database"></ion-icon>
+        No Local Storage of Sensitive Data
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Sensitive data is never stored locally on the user's device.</strong></p>
+      <p>No credentials, personal information, or sensitive inventory data is cached or stored in localStorage.</p>
+      <ion-button fill="clear" size="small" color="primary">Learn more</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="security-card" (click)="showSecurityMeasureDetails('errors')">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="shield"></ion-icon>
+        Error Message Sanitization
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Error messages are sanitized to prevent information leakage.</strong></p>
+      <p>Internal system details and stack traces are never exposed to end users, preventing reconnaissance attacks.</p>
+      <ion-button fill="clear" size="small" color="primary">Learn more</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="security-card" (click)="showSecurityMeasureDetails('privacy')">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="eye-off"></ion-icon>
+        Privacy by Design
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Data minimization and privacy principles are built into the application.</strong></p>
+      <p>Only necessary data is collected, purpose is clearly defined, and data is not retained longer than needed.</p>
+      <ion-button fill="clear" size="small" color="primary">Learn more</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="security-card" (click)="showSecurityMeasureDetails('access')">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="key"></ion-icon>
+        API Access Control
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Backend API implements proper authentication and authorization.</strong></p>
+      <p>Rate limiting, proper authorization checks, and input sanitization protect against unauthorized access.</p>
+      <ion-button fill="clear" size="small" color="primary">Learn more</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="summary-section">
+    <h3>Summary</h3>
+    <p>This inventory management application follows industry best practices for security and privacy. Your data is protected through multiple layers of security including encrypted transmission, input validation, and proper access controls.</p>
+  </div>
+</ion-content>
